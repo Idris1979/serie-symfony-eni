@@ -1,13 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=yes, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Series!</title>
-</head>
-<body>
-<h1> Coucou Jouri</h1>
-</body>
-</html>
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1> Coucou famille</h1>
+    <div>
+        <div>{{ "now"|date('D/ M/ Y') }}</div>
+        {# la création d'une variable #}
+        {% set name="Ma famille est composée de : " %}
+        {# afficher la variable #}
+        <h2>{{ name | upper }}</h2>
+        {%  set familles=["red", "blue", " brown", "yellow", "orange"] %}
+        <div>Le nombre de colours est {{ familles|length }}</div>
+        <div>{{ familles|join(' // ') }}</div>
+        {% for famille in familles %}
+            <div>{{ loop.index }}</div>
+        <div style= "background-color: {{famille}}"> {{ famille }}</div>
+        {% endfor %}
+        {# un objet en twig #}
+        {% set book= {  title: 'Helbest',
+                        year:1998,
+                        author:'Idris OMAR'}
+        %}
+        <h3>{{ book.author }}</h3>
+        <div>
+            {% for key, val in book %}
+            <div>{{ key }} : {{ val }}</div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+{% block title %} {{ parent()}}| Test {% endblock %}
