@@ -9,16 +9,14 @@ class MainController extends AbstractController
     #[Route(path: '/', name: 'homepage')]
 
     public function home(){
-        echo "coucou Idris";
-        die();
+        return $this->render('main/home.html.twig');
 
     }
 
     #[Route(path: '/bb', name: 'bb')]
 
     public function test(){
-        echo "couch jour";
-        die();
+        return $this->render('main/test.html.twig');
 
     }
 }
