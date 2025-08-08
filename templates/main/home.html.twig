@@ -1,24 +1,9 @@
 {% extends 'base.html.twig' %}
 {% block body %}
-<h1> Coucou idris</h1>
-    <div>
-        <p>
-            {{ myserie.title |raw }}
-        </p>
-        <p>
-            {{ myserie.year }}
-        </p>
-        {# ici je voulais afficher dans le twig, les acteur qui sont dans un
-        tableau dans mon controller#}
-        <p>
-            Acteurs :
-        </p>
-        <ul>
-            {% for actor in myserie.actors %}
-                <li>{{ actor }}</li>
-            {% endfor %}
-        </ul>
-    </div>
-{% endblock %}
-{% block title %} {{ parent()}}| Home {% endblock %}
+	<h1>
+		Coucou</h1>
 
+{% endblock %}
+{% block title %}
+	{{ parent()}}| Home
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	create a new season |
+
+{% endblock %}
+
+{% block body %}
+	{{form_start(seasonForm)}}
+
+	{{form_widget(seasonForm)}}
+
+	<button>Create</button>
+
+
+	{{form_end(seasonForm)}}
+
+{% endblock %}
